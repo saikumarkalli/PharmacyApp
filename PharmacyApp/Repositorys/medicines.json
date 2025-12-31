@@ -1,0 +1,38 @@
+[
+  {
+    "Id": 2,
+    "FullName": "Paracetamol 600mg",
+    "Notes": "Pain relief more effictive",
+    "ExpiryDate": "2025-12-31T13:04:20.235Z",
+    "Quantity": 9,
+    "Price": 30.25,
+    "Brand": "ABC Pharma"
+  },
+  {
+    "Id": 3,
+    "FullName": "Paracetamol 500mg",
+    "Notes": "Pain relief",
+    "ExpiryDate": "2025-01-15T00:00:00",
+    "Quantity": 20,
+    "Price": 25.5,
+    "Brand": "ABC Pharma"
+  },
+  {
+    "Id": 4,
+    "FullName": "sample",
+    "Notes": "",
+    "ExpiryDate": "2025-12-31T00:00:00",
+    "Quantity": 16,
+    "Price": 30,
+    "Brand": "sample"
+  },
+  {
+    "Id": 5,
+    "FullName": "Claritin",
+    "Notes": "",
+    "ExpiryDate": "2027-01-31T00:00:00",
+    "Quantity": 55,
+    "Price": 25.6,
+    "Brand": "Loratadine"
+  }
+]

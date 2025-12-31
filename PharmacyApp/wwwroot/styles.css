@@ -1,0 +1,19 @@
+﻿#medicineTable thead th {
+    background-color: #f8f9fa; /* light gray */
+    color: #343a40; /* dark text */
+    font-weight: 600;
+    font-size: 14px;
+    border-bottom: 2px solid #dee2e6;
+    padding: 12px;
+}
+#medicineTable td {
+    padding: 12px;
+    font-size: 14px;
+}
+.table-danger {
+    --bs-table-bg: #fde2e1;
+}
+
+.table-warning {
+    --bs-table-bg: #fff4d6;
+}
