@@ -1,45 +1,42 @@
 ﻿using PharmacyApp.Models;
-using PharmacyApp.Utilities;
-using System.Text.Json;
+using PharmacyApp.Repositorys.Medicines;
 
 namespace PharmacyApp.Services.MedicineService
 {
     public class MedicineService : IMedicineService
     {
-        private readonly string _medicineData = "Repositorys/medicines.json";
+        private readonly IMedicinesRepo _medicinesRepo;
 
-        public MedicineService()
+        public MedicineService(IMedicinesRepo medicinesRepo)
         {
+            _medicinesRepo = medicinesRepo;
         }
 
         public List<MedicineModel> GetAll()
         {
-            return JsonHelper.ReadFile<MedicineModel>(_medicineData);            
+            return _medicinesRepo.GetAll();
         }
 
         public MedicineModel? GetById(int id)
         {
-            return GetAll().FirstOrDefault(m => m.Id == id);
+            return _medicinesRepo.GetAll().FirstOrDefault(m => m.Id == id);
         }
 
         public List<MedicineModel> SearchByName(string name)
         {
-            return GetAll()
+            return _medicinesRepo.GetAll()
                 .Where(m => m.FullName.Contains(name, StringComparison.OrdinalIgnoreCase))
                 .ToList();
         }
 
         public void Add(MedicineModel medicine)
         {
-            var medicines = GetAll();
-            medicine.Id = medicines.Count == 0 ? 1 : medicines.Max(m => m.Id) + 1;
-            medicines.Add(medicine);
-            JsonHelper.WriteFile(_medicineData, medicines);
+            _medicinesRepo.Add(medicine);
         }
 
         public void Update(List<MedicineModel> medicines)
         {
-            JsonHelper.WriteFile(_medicineData, medicines);
+            _medicinesRepo.Update(medicines);
         }
 
 

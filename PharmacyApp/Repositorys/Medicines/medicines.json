@@ -22,7 +22,7 @@
     "FullName": "sample",
     "Notes": "",
     "ExpiryDate": "2025-12-31T00:00:00",
-    "Quantity": 16,
+    "Quantity": 0,
     "Price": 30,
     "Brand": "sample"
   },
@@ -34,5 +34,23 @@
     "Quantity": 55,
     "Price": 25.6,
     "Brand": "Loratadine"
+  },
+  {
+    "Id": 6,
+    "FullName": "Metformin",
+    "Notes": "",
+    "ExpiryDate": "2026-07-21T00:00:00",
+    "Quantity": 55,
+    "Price": 23.5,
+    "Brand": "Glucophage"
+  },
+  {
+    "Id": 7,
+    "FullName": "Metformin",
+    "Notes": "",
+    "ExpiryDate": "2026-09-23T00:00:00",
+    "Quantity": 55,
+    "Price": 29.5,
+    "Brand": "Glucophage"
   }
 ]

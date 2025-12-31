@@ -45,15 +45,9 @@ async function onSearch(e) {
 
 /* ============= ADD MEDICINE =========== */
 async function onAddMedicine() {
-    clearAddMessages();
+    console.log("Add button clicked");
 
     const medicine = getAddFormData();
-    const error = validateMedicineForm(medicine);
-
-    if (error) {
-        showAddWarning(error);
-        return;
-    }
 
     const res = await addMedicineApi(medicine);
     if (!res.ok) {
@@ -69,16 +63,9 @@ async function onAddMedicine() {
 
 /* ==============  SELL MEDICINE ============= */
 async function onSellMedicine() {
-    clearSellMessages();
 
     const id = parseInt(document.getElementById('sellId').value);
     const qty = parseInt(document.getElementById('sellQty').value);
-
-    const error = validateSellForm(id, qty);
-    if (error) {
-        showSellWarning(error);
-        return;
-    }
 
     const res = await sellMedicineApi(id, qty);
     if (!res.ok) {
@@ -200,4 +187,41 @@ function toggleSellButton() {
         document.getElementById('sellQty').value;
 
     document.getElementById('sellBtn').disabled = !filled;
+}
+
+function showAddSuccess(msg) {
+    const successEl = document.getElementById('addSuccess');
+    const errorEl = document.getElementById('addError');
+
+    successEl.innerText = msg;
+    successEl.classList.remove('d-none');   // show success
+    successEl.classList.add('alert-success');
+
+    errorEl.classList.add('d-none');         // hide error
+
+    //auto hide after 3 seconds
+    autoHideElement('addSuccess', 3000);
+}
+
+function showSellSuccess(msg) {
+    const successEl = document.getElementById('sellSuccess');
+    const errorEl = document.getElementById('sellError');
+
+    successEl.innerText = msg;
+    successEl.className = 'alert alert-success';
+    successEl.classList.remove('d-none');
+
+    errorEl.classList.add('d-none');
+
+    //auto hide after 3 seconds
+    autoHideElement('sellSuccess', 3000);
+}
+
+function autoHideElement(elId, delay = 3000) {
+    setTimeout(() => {
+        const el = document.getElementById(elId);
+        if (el) {
+            el.classList.add('d-none');
+        }
+    }, delay);
 }

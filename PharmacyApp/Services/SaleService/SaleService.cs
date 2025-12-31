@@ -1,16 +1,17 @@
 ﻿using PharmacyApp.Models;
+using PharmacyApp.Repositorys.Sales;
 using PharmacyApp.Services.MedicineService;
-using PharmacyApp.Utilities;
 
 namespace PharmacyApp.Services.SaleService
 {
     public class SaleService : ISaleService
     {
-        private readonly string _saleData = "Repositorys/sales.json";
         private readonly IMedicineService _medicineService;
-        public SaleService(IMedicineService medicineService)
+        private readonly ISalesRepo _salesRepo;
+        public SaleService(IMedicineService medicineService, ISalesRepo salesRepo)
         {
             _medicineService = medicineService;
+            _salesRepo = salesRepo;
         }
 
         public void RecordSale(int medicineId, int quantity)
@@ -28,23 +29,18 @@ namespace PharmacyApp.Services.SaleService
             medicine.Quantity -= quantity;
             _medicineService.Update(medicines);
 
-            
-            var sales = JsonHelper.ReadFile<SaleRecord>(_saleData);
-            sales.Add(new SaleRecord
+            // Insert Sale Record
+            _salesRepo.AddSale(new SaleRecord
             {
-                MedicineId = medicineId,
+                MedicineId = medicine.Id,
                 QuantitySold = quantity,
-                SoldOn = DateTime.Now
+                SoldOn = DateTime.Now,
             });
-
-            // Insert sale record
-            JsonHelper.WriteFile<SaleRecord>(_saleData, sales);
         }
 
         public List<SaleRecord> GetSales()
         {
-            var sales = JsonHelper.ReadFile<SaleRecord>(_saleData) ?? new List<SaleRecord>();
-            return sales.OrderByDescending(s => s.SoldOn).ToList();
+            return _salesRepo.GetAllSales();
         }
 
 
